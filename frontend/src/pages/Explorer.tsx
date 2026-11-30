@@ -24,7 +24,7 @@ export default function Explorer() {
   const topTypes = useMemo(() => (stats.data?.stats || []).slice(0, 10), [stats.data]);
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "260px minmax(0,1fr)", minHeight: "calc(100vh - 56px)" }}>
+    <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "260px minmax(0,1fr)", minHeight: "calc(100vh - 56px)" }}>
       <aside style={{ borderRight: "1px solid var(--line)", padding: 18, display: "flex", flexDirection: "column", gap: 16 }}>
         <input className="input" placeholder="Search questions…" value={q} onChange={(e) => reset(() => setQ(e.target.value))} />
         <div>
@@ -58,7 +58,7 @@ export default function Explorer() {
         </div>
       </aside>
       <main style={{ padding: "18px 24px", display: "flex", flexDirection: "column", gap: 14, minWidth: 0 }}>
-        <div className="grid" style={{ gridTemplateColumns: "repeat(4, minmax(0,1fr)) minmax(0,2fr)" }}>
+        <div className="m-2 grid" style={{ gridTemplateColumns: "repeat(4, minmax(0,1fr)) minmax(0,2fr)" }}>
           <div className="card"><div className="faint" style={{ fontSize: 11 }}>Showing</div><div className="kpi">{list.data?.total?.toLocaleString() ?? "…"}</div></div>
           <div className="card"><div className="faint" style={{ fontSize: 11 }}>Run accuracy (adaptive sel.)</div><div className="kpi ok">{runInfo?.selection?.toFixed(1) ?? "–"}%</div></div>
           <div className="card"><div className="faint" style={{ fontSize: 11 }}>Modes disagree</div><div className="kpi">{runInfo?.conflicts != null && runInfo.n ? ((100 * runInfo.conflicts) / runInfo.n).toFixed(0) + "%" : "–"}</div></div>

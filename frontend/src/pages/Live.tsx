@@ -107,7 +107,7 @@ export default function Live() {
       </div>
       {s && !s.available && <div className="error">Live mode is off: {s.reason}. Replay mode still works. Check that ASTRA-repro\.env has your API key.</div>}
 
-      <div className="split" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.2fr) minmax(0,1fr)", gap: 14 }}>
+      <div className="m-stack split" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.2fr) minmax(0,1fr)", gap: 14 }}>
         <section className="panel" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <div className="seg" style={{ alignSelf: "flex-start" }}>
             <button className={source === "upload" ? "on" : ""} onClick={() => setSource("upload")}>Upload my table</button>
@@ -157,7 +157,7 @@ export default function Live() {
       {current >= 0 && (
         <>
           <Stepper steps={stepDefs} current={current} />
-          <div className="split" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.5fr) minmax(0,1fr)", gap: 14, minHeight: 460 }}>
+          <div className="m-stack split" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.5fr) minmax(0,1fr)", gap: 14, minHeight: 460 }}>
             <section className="panel" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <div className="row" style={{ justifyContent: "space-between", fontSize: 12 }}>
                 <span><b>Tree</b> <span className="muted">· {steps[1]?.mode ? `${steps[1].mode} mode` : "building…"}{steps[1]?.reused ? " (reused)" : ""} · evidence {hits.length}</span></span>

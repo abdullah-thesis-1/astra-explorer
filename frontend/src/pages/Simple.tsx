@@ -18,7 +18,7 @@ export function Home() {
           <a className="btn" style={{ display: "inline-flex", alignItems: "center" }} href="#/results">See the findings</a>
         </div>
       </div>
-      <div className="grid" style={{ gridTemplateColumns: "repeat(5, minmax(0,1fr))" }}>
+      <div className="m-2 grid" style={{ gridTemplateColumns: "repeat(5, minmax(0,1fr))" }}>
         <Kpi v="5" l="datasets · 3 from the paper, 2 new" />
         <Kpi v={h.data?.questions?.toLocaleString() ?? "…"} l="questions answered and judged" />
         <Kpi v={h.data?.trees?.toLocaleString() ?? "…"} l="trees built by ASTRA" />
@@ -48,7 +48,7 @@ export function Datasets() {
     <div className="page">
       <div className="muted" style={{ fontSize: 12 }}>5 BENCHMARKS</div>
       <h1 style={{ fontSize: 30, margin: "6px 0 18px" }}>Three from the paper, two to test generalisation</h1>
-      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))" }}>
+      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(230px, 100%), 1fr))" }}>
         {ds.data.map((d) => {
           const a = best(d.dataset, "astra"), dr = best(d.dataset, "direct");
           return (
@@ -81,7 +81,7 @@ export function QueryTypes() {
     <div className="page">
       <div className="muted" style={{ fontSize: 12 }}>20 QUERY TYPES · labelled automatically for all questions</div>
       <h1 style={{ fontSize: 28, margin: "6px 0 18px" }}>What kinds of questions can you ask a table?</h1>
-      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))" }}>
+      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(220px, 100%), 1fr))" }}>
         {all.data.types.map((ty: any) => (
           <a key={ty.type} href="#/explorer" className="panel" style={{ color: "var(--text)", padding: 14, display: "flex", flexDirection: "column", gap: 6 }}>
             <b>{ty.type}</b>

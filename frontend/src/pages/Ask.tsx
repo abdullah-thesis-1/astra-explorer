@@ -83,7 +83,7 @@ function Replay({ uid, run }: { uid: string; run?: string }) {
   const replay = () => { setStep(0); setPlaying(true); };
 
   return (
-    <div className="ask-layout" style={{ display: "grid", gridTemplateColumns: "270px minmax(0,1fr) 330px", minHeight: "calc(100vh - 56px)" }}>
+    <div className="m-stack ask-layout" style={{ display: "grid", gridTemplateColumns: "270px minmax(0,1fr) 330px", minHeight: "calc(100vh - 56px)" }}>
       <aside style={{ borderRight: "1px solid var(--line)", padding: 16, display: "flex", flexDirection: "column", gap: 12 }}>
         <div className="label">Dataset</div>
         <div className="card">{DATASET_NAMES[q.dataset] || q.dataset}<div className="faint" style={{ fontSize: 12 }}>{q.uid}</div></div>
@@ -124,7 +124,7 @@ function Replay({ uid, run }: { uid: string; run?: string }) {
         </div>
         {isDirect ? <div className="card">This is a direct-prompting run (no tree). Pick an ASTRA run on the left.</div> : <Stepper steps={steps} current={step} />}
 
-        <div className="split" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1.2fr)", gap: 14, flex: 1, minHeight: 440 }}>
+        <div className="m-stack split" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1.2fr)", gap: 14, flex: 1, minHeight: 440 }}>
           <section className="panel" style={{ display: "flex", flexDirection: "column", gap: 10, minWidth: 0 }}>
             <div className="row" style={{ justifyContent: "space-between", fontSize: 12 }}><span><b>Original table</b> <span className="muted">· evidence cells glow</span></span></div>
             {data.table ? <TableGrid grid={data.table.grid} hits={hits} reveal={reveal} /> : <div className="muted">Table not available.</div>}

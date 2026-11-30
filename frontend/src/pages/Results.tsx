@@ -24,7 +24,7 @@ export default function Results() {
         <div className="seg">{(["V3", "V4.1"] as const).map((m) => <button key={m} className={model === m ? "on" : ""} onClick={() => setModel(m)}>{m === "V3" ? "DeepSeek-V3 (paper model)" : "DeepSeek V4.1"}</button>)}</div>
       </div>
 
-      <div className="split" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.2fr) minmax(0,1fr)", gap: 16 }}>
+      <div className="m-stack split" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.2fr) minmax(0,1fr)", gap: 16 }}>
         <section className="panel">
           <b>Adaptive selection accuracy</b>
           <div className="muted" style={{ fontSize: 12, margin: "4px 0 14px" }}>

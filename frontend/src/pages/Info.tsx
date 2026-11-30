@@ -19,7 +19,7 @@ export function Method() {
           </div>
         ))}
       </div>
-      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}>
+      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))" }}>
         <section className="panel"><b>Root → leaf</b><p style={{ fontSize: 13, color: "var(--text2)", lineHeight: 1.6 }}>For lookups. Start at the root and follow the branches named in the question, guided by the 5 most similar paths.</p>
           <pre className="code card">{"ROOT\n└─ year - 2014\n   └─ buf › passing\n      └─ yds : 838"}</pre><div className="muted" style={{ fontSize: 12, marginTop: 8 }}>Best for: lookup, hierarchical lookup</div></section>
         <section className="panel"><b>Leaf → root</b><p style={{ fontSize: 13, color: "var(--text2)", lineHeight: 1.6 }}>For aggregation. Rank all leaves by similarity (top 50), keep the useful ones, then climb up to add context.</p>
@@ -34,7 +34,7 @@ export function Method() {
 
 export function About() {
   return (
-    <div className="page" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.5fr) minmax(0,1fr)", gap: 28, maxWidth: 1300 }}>
+    <div className="m-stack page" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.5fr) minmax(0,1fr)", gap: 28, maxWidth: 1300 }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <div className="label ok">MS thesis · 2026</div>
         <h1 style={{ fontSize: 32, lineHeight: 1.2 }}>Reproducing ASTRA: adaptive tree reasoning for complex table question answering</h1>
@@ -82,7 +82,7 @@ export function Team() {
         <h1 style={{ fontSize: 36, margin: "8px 0 6px" }}>The people behind this thesis</h1>
         <div className="muted">FAST NUCES Karachi · Department of Artificial Intelligence &amp; Data Science · MS Computer Science, 2026</div>
       </div>
-      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20 }}>
+      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: 20 }}>
         {TEAM.map((m) => (
           <article key={m.name} className="panel" style={{ padding: 24, display: "flex", flexDirection: "column", alignItems: "center", gap: 12, textAlign: "center", borderColor: m.accent ? "var(--teal)" : "var(--line)" }}>
             <img src={m.photo} alt={m.name} width={150} height={150} style={{ borderRadius: "50%", objectFit: "cover", border: `3px solid ${m.accent ? "var(--teal)" : "var(--blue)"}` }} />
@@ -112,7 +112,7 @@ export function Journey() {
     ["now", "Explorer app and thesis writing", "in progress", "This website, slides and the thesis chapters."],
   ];
   return (
-    <div className="page" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.6fr) minmax(0,1fr)", gap: 28, maxWidth: 1400 }}>
+    <div className="m-stack page" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.6fr) minmax(0,1fr)", gap: 28, maxWidth: 1400 }}>
       <div>
         <div className="label ok">Reproduction journey</div>
         <h1 style={{ fontSize: 28, margin: "6px 0 18px" }}>From released code to verified findings</h1>
@@ -153,7 +153,7 @@ export function Status() {
     <div className="page" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <div className="row"><h1 style={{ fontSize: 26, marginRight: "auto" }}>System status</h1>
         <span className={"chip " + (h.data ? "teal" : "red")}>{h.data ? "● All systems operational" : h.error ? "● API unreachable" : "checking…"}</span></div>
-      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))" }}>
+      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))" }}>
         <div className="card"><div className="faint" style={{ fontSize: 11 }}>Questions in database</div><div className="kpi">{h.data?.questions?.toLocaleString() ?? "…"}</div></div>
         <div className="card"><div className="faint" style={{ fontSize: 11 }}>Experiment runs</div><div className="kpi">{h.data?.runs ?? "…"}</div></div>
         <div className="card"><div className="faint" style={{ fontSize: 11 }}>Stored trees</div><div className="kpi">{h.data?.trees?.toLocaleString() ?? "…"}</div></div>

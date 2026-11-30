@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 import { useRoute } from "./router";
@@ -17,6 +18,8 @@ const NAV: [string, string][] = [
 
 function App() {
   const route = useRoute();
+  const [menu, setMenu] = useState(false); // mobile menu
+  useEffect(() => { setMenu(false); window.scrollTo(0, 0); }, [route]);
   const top = "/" + (route.parts[0] || "");
   let page;
   switch (top) {
@@ -41,7 +44,8 @@ function App() {
     <>
       <header className="topbar">
         <a className="brand" href="#/"><span className="logo">A</span>ASTRA Explorer</a>
-        <nav className="nav">
+        <button className="menu-btn" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? "✕" : "☰"}</button>
+        <nav className={"nav" + (menu ? " open" : "")}>
           {NAV.map(([p, l]) => <a key={p} href={"#" + p} className={top === p ? "on" : ""}>{l}</a>)}
         </nav>
       </header>

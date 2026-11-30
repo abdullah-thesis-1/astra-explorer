@@ -39,7 +39,7 @@ export function Analysis() {
   const colors = ["#14b8a6", "#3b9bff", "#f59e0b", "#a78bfa", "#f87171"];
 
   return (
-    <div className="page" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0,1fr))", gap: 16 }}>
+    <div className="m-stack page" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0,1fr))", gap: 16 }}>
       <section className="panel">
         <b>Ablations · what each part adds</b>
         <div className="muted" style={{ fontSize: 12, margin: "4px 0 12px" }}>SSTQA · DeepSeek V4.1 · change in adaptive selection vs the full system ({base?.selection}%). 95% CI ≈ ±3 points.</div>
@@ -123,7 +123,7 @@ export function Errors() {
   const { data, error } = useApi<any>("/api/errors?" + qs({ run, category: cat, page }));
   const astraRuns = (runs.data || []).filter((r) => r.method === "astra");
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "330px minmax(0,1fr)", minHeight: "calc(100vh - 56px)" }}>
+    <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "330px minmax(0,1fr)", minHeight: "calc(100vh - 56px)" }}>
       <aside style={{ borderRight: "1px solid var(--line)", padding: 18, display: "flex", flexDirection: "column", gap: 10 }}>
         <h2 style={{ fontSize: 22 }}>Why answers go wrong</h2>
         <div className="muted" style={{ fontSize: 12 }}>Every wrong final answer, grouped by an automatic, rule-based cause.</div>
@@ -142,7 +142,7 @@ export function Errors() {
         {error ? <ErrorBox error={error} /> : !data ? <Loading /> : (
           <>
             <h2 style={{ fontSize: 22, marginBottom: 14 }}>{cat || "All wrong answers"} <span className="muted" style={{ fontSize: 14 }}>· {data.matching}</span></h2>
-            <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(380px, 1fr))" }}>
+            <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(380px, 100%), 1fr))" }}>
               {data.items.map((it: any) => (
                 <article key={it.uid} className="panel" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   <div className="row" style={{ justifyContent: "space-between", fontSize: 12 }}><span className="faint">{it.uid} · {it.query_type}</span><a href={`#/ask/${it.uid}?run=${run}`}>Replay ↗</a></div>
@@ -191,7 +191,7 @@ export function Compare() {
           <div className="panel"><div className="faint" style={{ fontSize: 12 }}>{d.data.question.uid} · {d.data.question.query_type}</div>
             <h2 style={{ fontSize: 20, marginTop: 4 }}>{d.data.question.question}</h2>
             <div style={{ marginTop: 8 }}><span className="chip">Gold · {d.data.question.gold}</span></div></div>
-          <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))" }}>
+          <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(260px, 100%), 1fr))" }}>
             {runs.map((r: any) => {
               const ans = r.method === "direct" ? r.direct_answer : r.final_answer, ok = r.method === "direct" ? r.direct_ok : r.final_ok;
               return (
