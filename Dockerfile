@@ -1,4 +1,4 @@
-# ASTRA Explorer: one container = website + API (+ live mode with the ASTRA code in astra_core/)
+# ASTRA Explorer (deployed on Render, also runs on Hugging Face Spaces): one container = website + API (+ live mode with the ASTRA code in astra_core/)
 # Stage 1: build the React website
 FROM node:20-slim AS web
 WORKDIR /web
@@ -24,5 +24,6 @@ ENV ASTRA_DB=/app/data/astra.db \
     LIVE_DAILY_BUDGET_USD=0.50 \
     PYTHONUNBUFFERED=1
 USER user
+# Render (and most hosts) pass the port in $PORT; 7860 is the local/Hugging Face default
 EXPOSE 7860
-CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "7860"]
+CMD ["sh", "-c", "uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-7860}"]
