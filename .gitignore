@@ -1,0 +1,9 @@
+# secrets: never commit
+.env
+**/.env
+# build output and caches
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+data/live_usage.json

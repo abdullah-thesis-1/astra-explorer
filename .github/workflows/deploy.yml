@@ -1,0 +1,73 @@
+# CI/CD: on every push to main -> build + test, then deploy to the Hugging Face Space.
+# Needs (GitHub repo -> Settings -> Secrets and variables -> Actions):
+#   secret   HF_TOKEN  = a Hugging Face "write" token
+#   variable HF_SPACE  = your Space id, e.g. abdullah-shaikh/astra-explorer
+name: build-test-deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Build the website
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund && npm run build
+        working-directory: frontend
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r backend/requirements.txt
+
+      - name: Smoke test the API and the website
+        env:
+          ASTRA_REPRO: ${{ github.workspace }}/astra_core
+        run: |
+          uvicorn backend.app.main:app --port 8000 &
+          sleep 6
+          curl -fsS localhost:8000/api/health
+          curl -fsS "localhost:8000/api/questions?size=2" > /dev/null
+          curl -fsS localhost:8000/api/live/status
+          curl -fsS localhost:8000/ | grep -q "<div id=\"root\">"
+          echo "all checks passed"
+
+      - name: Build the Docker image
+        run: docker build -t astra-explorer .
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Upload to the Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: |
+          pip install -q huggingface_hub
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          HfApi(token=os.environ["HF_TOKEN"]).upload_folder(
+              repo_id=os.environ["HF_SPACE"], repo_type="space", folder_path=".",
+              ignore_patterns=[".git/*", ".github/*", "**/node_modules/*", "frontend/dist/*",
+                               "**/__pycache__/*", ".env", "**/.env", "data/live_usage.json"],
+              commit_message="deploy from GitHub " + os.environ.get("GITHUB_SHA", "")[:7])
+          print("deployed to https://huggingface.co/spaces/" + os.environ["HF_SPACE"])
+          PY
